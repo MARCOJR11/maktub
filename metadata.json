@@ -1,0 +1,6 @@
+{
+  "name": "Sevgi Maktubi",
+  "description": "Maftuna uchun yaratilgan zarrachali 3D yurak, rasmga aylanish sehri va romantik sevgi maktubi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

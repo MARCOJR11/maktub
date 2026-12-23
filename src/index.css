@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-romantic: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans-clean: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #09060B;
+  --color-crimson-glow: #E11D48;
+  --color-rose-soft: #F472B6;
+  --color-blush: #FFE0EA;
+  --color-champagne: #F5C563;
+  --color-gold-deep: #C99736;
+}
+
+@layer base {
+  html {
+    background-color: #09060B;
+    color: #FDF5F7;
+    font-family: var(--font-sans-clean);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #09060B;
+    overflow-x: hidden;
+    min-height: 100svh;
+    touch-action: pan-y;
+  }
+}
+
+.font-romantic {
+  font-family: var(--font-serif-romantic);
+}
+
+.font-clean {
+  font-family: var(--font-sans-clean);
+}
+
+/* Soft nebula radial atmosphere */
+.nebula-layer {
+  background:
+    radial-gradient(ellipse 68% 52% at 22% 28%, rgba(122, 24, 88, 0.28) 0%, rgba(122, 24, 88, 0) 70%),
+    radial-gradient(ellipse 58% 48% at 78% 72%, rgba(180, 28, 86, 0.20) 0%, rgba(180, 28, 86, 0) 72%),
+    radial-gradient(ellipse 75% 60% at 50% 45%, rgba(72, 18, 66, 0.24) 0%, rgba(9, 6, 11, 0) 75%);
+}
+
+/* Envelope flap 3D perspective */
+.envelope-perspective {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(-168deg);
+}
+
+.envelope-letter-slip {
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1) 260ms, opacity 700ms ease 200ms;
+}
+
+.envelope-letter-slip.is-open {
+  transform: translateY(-48%);
+  opacity: 1;
+}
+
+/* Gentle floating sway for the golden portrait frame */
+@keyframes gentleFrameSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.9deg);
+  }
+}
+
+.animate-frame-sway {
+  animation: gentleFrameSway 6.5s ease-in-out infinite;
+}
+
+/* Gold shimmer glint travelling across frame */
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.gold-shimmer-bar {
+  animation: goldShimmerSweep 4.8s ease-in-out infinite;
+}
+
+@keyframes softGlowBreath {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.03);
+  }
+}
+
+.animate-glow-breath {
+  animation: softGlowBreath 4.2s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkleTwinkle var(--sparkle-dur, 2.8s) ease-in-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caretBlink 0.95s step-end infinite;
+}
+
+@keyframes scrollHintFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-hint {
+  animation: scrollHintFloat 2.4s ease-in-out infinite;
+}
+
+/* Text-shadow helper for romantic dark typography */
+.text-glow-rose {
+  text-shadow: 0 2px 24px rgba(225, 29, 72, 0.45), 0 0 8px rgba(244, 114, 182, 0.3);
+}
+
+.text-glow-gold {
+  text-shadow: 0 2px 22px rgba(245, 197, 99, 0.38);
+}
+
+/* Ornate golden frame */
+.golden-frame-outer {
+  background: linear-gradient(135deg, #FCE3A1 0%, #C99736 28%, #FFF0C4 50%, #A97924 72%, #F5C563 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(245, 197, 99, 0.24),
+    0 0 85px rgba(225, 29, 72, 0.16),
+    inset 0 1px 1px rgba(255, 250, 232, 0.85);
+}
+
+.golden-frame-inner {
+  background: #140B14;
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 179, 0.45);
+}
+
+/* Scrollbar styling - ultra discreet */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09060B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 99, 0.25);
+  border-radius: 999px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-frame-sway,
+  .gold-shimmer-bar,
+  .animate-glow-breath,
+  .animate-sparkle,
+  .animate-caret,
+  .animate-scroll-hint {
+    animation: none !important;
+  }
+
+  .envelope-flap,
+  .envelope-letter-slip {
+    transition-duration: 180ms !important;
+  }
+}
